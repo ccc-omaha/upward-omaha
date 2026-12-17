@@ -38,7 +38,10 @@
   ],
   "price": "130",
   "priceNote": "per player. Sibling discount available.",
-  "registrationNotes": "Registration is complete once full payment is received. Register your child in the grade they’re currently in.",
+  "lateFee": "150",
+  "registrationOpens": "December 23, 2026",
+  "registrationCloses": "February 14, 2027 at 11:59 PM",
+  "registrationNotes": "Registration is complete once full payment is received. Soccer divisions are based on age, not grade. Participants must be at least 5 years old by March 15, 2027.",
   "kit": [
     "Reversible jersey",
     "Shorts (no pockets)",
