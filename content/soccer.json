@@ -51,19 +51,23 @@
   "bring": "Shin guards (required for all ages) and cleats (optional for kindergarten).",
   "dates": [
     {
-      "label": "Registration deadline"
+      "label": "Registration deadline",
+      "date": "Sunday, February 14, 2027 at 11:59 PM"
     },
     {
       "label": "Team placements sent",
+      "date": "March 1st, 2027 - Will be contacted via Text/Email from CCC Upward Leadership Team",
       "note": "Team, coach, practice night, and season schedule arrive by text and email."
     },
     {
       "label": "Indoor practice and training",
+      "date": "First Training Day (Indoor Practice) - Saturday, March 20th ",
       "place": "Omaha Sports Complex",
-      "note": "Times based on division."
+      "note": "Times based on division. Will be disclosed in early March! "
     },
     {
       "label": "Indoor games",
+      "date": "Saturday, April 3rd (No Games o ",
       "place": "Omaha Sports Complex",
       "note": "Times based on division."
     },
