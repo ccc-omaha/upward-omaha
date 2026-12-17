@@ -67,19 +67,20 @@
     },
     {
       "label": "Indoor games",
-      "date": "Saturday, April 3rd (No Games o ",
+      "date": "Saturday, April 3rd (No Games on Easter Weekend, Saturday, March 28th)",
       "place": "Omaha Sports Complex",
       "note": "Times based on division."
     },
     {
       "label": "First week of practices",
+      "date": "Tentatively week of March 23rd (weather permitted) ",
       "place": "CCC Sports Fields",
       "note": "Weather permitting. Watch for your team’s night and time."
     },
     {
       "label": "Outdoor games",
-      "place": "CCC Sports Fields",
-      "note": "Saturdays. No games on Easter weekend."
+      "place": "CCC Sports Fields or alternate location",
+      "note": "Saturdays starting on 4/10 thru 5/22. No games on Easter weekend (3/28).\nGames on 4/10 may be held at an alternate location (TBD)."
     }
   ],
   "datesNote": "There are no makeup games during the season."
