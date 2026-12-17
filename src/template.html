@@ -100,6 +100,8 @@ h4{font-size:18px;font-weight:800;line-height:1.25}
 .progress{position:absolute;left:0;right:0;bottom:-3px;height:3px;background:transparent}
 .progress-bar{height:100%;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,var(--blue),var(--orange),var(--magenta))}
 .progress-ball{position:absolute;top:-8px;left:calc(var(--p,0) * (100% - 18px));width:18px;height:18px;transform:rotate(calc(var(--p,0) * 1440deg))}
+.progress-ball .pb{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.3);transition:opacity .18s ease,transform .28s cubic-bezier(.3,1.6,.5,1)}
+.progress-ball .pb.on{opacity:1;transform:scale(1)}
 
 /* hero */
 .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:72px 0 96px}
@@ -427,6 +429,13 @@ footer{background:#000026;color:rgba(255,255,255,.7);padding:36px 0;font-size:15
     <circle cx="32" cy="30" r="8" fill="#D81159"/>
     <rect x="28" y="36" width="8" height="24" rx="4" fill="#fff"/>
   </symbol>
+  <symbol id="i-megaphone-solid" viewBox="0 0 64 64">
+    <path d="M22 38 L24 54 H32 L29 39Z" fill="#00003D"/>
+    <path d="M10 25 L42 11 Q48 9 48 15 V49 Q48 55 42 53 L10 39Z" fill="#D81159" stroke="#00003D" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M24 20 V44" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="48" cy="32" rx="7" ry="21" fill="#fff" stroke="#00003D" stroke-width="3"/>
+    <rect x="3" y="25" width="10" height="14" rx="3" fill="#fff" stroke="#00003D" stroke-width="3"/>
+  </symbol>
   <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5l4 2.9-1.5 4.7h-5l-1.5-4.7z"/><path d="M12 7.5V3M16 10.4l4.2-1.4M14.5 15.1l2.7 3.6M9.5 15.1l-2.7 3.6M8 10.4L3.8 9"/></symbol>
   <symbol id="i-football" viewBox="0 0 24 24"><path d="M4.2 19.8C2 13 6 5 19.8 4.2 22 11 18 19 4.2 19.8z"/><path d="M8 16l8-8M10 11.5l2.5 2.5M12 9.5l2.5 2.5M5 13.5l5.5 5.5M13.5 5l5.5 5.5"/></symbol>
   <symbol id="i-pom" viewBox="0 0 24 24"><path d="M12 13L5 5M12 13V3M12 13l7-8M12 13L3 11M12 13l9-2"/><path d="M10.5 14h3v7h-3z"/></symbol>
@@ -476,7 +485,7 @@ footer{background:#000026;color:rgba(255,255,255,.7);padding:36px 0;font-size:15
       </div>
     </details>
   </div>
-  <div class="progress" aria-hidden="true"><div class="progress-bar"></div><svg class="progress-ball"><use href="#i-soccer-ball"/></svg></div>
+  <div class="progress" aria-hidden="true"><div class="progress-bar"></div><svg class="progress-ball" viewBox="0 0 100 100"><use class="pb on" href="#i-soccer-ball" width="100" height="100"/><use class="pb" href="#i-football-solid" x="2" y="17" width="96" height="66"/><use class="pb" href="#i-megaphone-solid" width="100" height="100"/></svg></div>
 </header>
 
 <main id="main">
@@ -499,9 +508,14 @@ footer{background:#000026;color:rgba(255,255,255,.7);padding:36px 0;font-size:15
   const root = document.documentElement;
   // scroll progress with a rolling ball
   const top = document.querySelector('.top');
+  const pbs = document.querySelectorAll('.progress-ball .pb'); let pbOn = 0;
   const onScroll = () => {
     const max = root.scrollHeight - innerHeight;
-    top.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max) : 0);
+    const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    top.style.setProperty('--p', p);
+    // swap soccer ball, football, megaphone at each full turn of the roll
+    const turn = Math.min(3, Math.floor(p * 4)), icon = turn % 3;
+    if (icon !== pbOn) { pbs[pbOn].classList.remove('on'); pbs[icon].classList.add('on'); pbOn = icon; }
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
