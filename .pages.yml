@@ -203,7 +203,8 @@ content:
       - { name: heading, label: Heading, type: string, description: "The big heading in the blue age group section." }
       - { name: text, label: Intro, type: text, description: "The paragraph under the heading in the blue section. For italics, put one star (asterisk) on each side of the words. For bold, put two stars on each side." }
       - { name: fallYear, label: Fall year of the season, type: number, description: "Sets the whole age chart and the birthday finder. Use the fall year of the school year, so 2026 for Spring 2027 soccer. The chart and its title update themselves." }
-      - { name: youngest, label: Youngest age group, type: number, description: "The first row of the age chart (4 means 4U)." }
+      - { name: youngest, label: Youngest age group, type: number, description: "The first row of the age chart (5 means 5U). Use the age players must reach to play." }
+      - { name: youngestBy, label: Youngest age reached by, type: string, description: "Not shown on the page. The spring date players must reach the youngest age by, written like March 15. The age chart and birthday finder leave out anyone born after it. Leave blank to use the July 31 cutoff only." }
       - { name: oldest, label: Oldest age group, type: number, description: "The last row of the age chart (19 means 19U)." }
 
   # ---------------------------------------------------------------
@@ -281,7 +282,7 @@ content:
       - { name: heading, label: Heading, type: string, description: "The big heading in the navy contact section." }
       - { name: text, label: Intro, type: text, description: "The paragraph under the contact heading. For italics, put one star (asterisk) on each side of the words. For bold, put two stars on each side." }
       - { name: email, label: Email, type: string, description: "The email button in the contact section and the email link in the footer." }
-      - { name: phone, label: Text number, type: string, description: "The Text button in the contact section and the footer. Write it like (402) 819-8664." }
+      - { name: phone, label: Text number, type: string, description: "The Text button in the contact section and the footer. Write it like 402.819.8664." }
       - name: locations
         label: Locations
         type: object

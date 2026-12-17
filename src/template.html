@@ -544,14 +544,14 @@ footer{background:#000026;color:rgba(255,255,255,.7);padding:36px 0;font-size:15
   // age group finder (July 31 cutoff)
   const f = document.querySelector('.age-finder');
   if (f) {
-    const fall = +f.dataset.fall, min = +f.dataset.min, max = +f.dataset.max;
+    const fall = +f.dataset.fall, min = +f.dataset.min, max = +f.dataset.max, last = f.dataset.last || '';
     const inp = f.querySelector('input'), out = f.querySelector('.af-out'), div = f.querySelector('.af-div'), cap = f.querySelector('.af-cap');
     inp.addEventListener('input', () => {
       const v = inp.value; if (!v) { div.textContent = '--'; cap.textContent = 'Age group'; return; }
       const [y, m] = v.split('-').map(Number);
       const start = m >= 8 ? y : y - 1;
       const k = fall - start;
-      if (k < min) { div.textContent = ':)'; cap.textContent = 'Too young this season'; }
+      if (k < min || (last && v > last)) { div.textContent = ':)'; cap.textContent = 'Too young this season'; }
       else if (k > max) { div.textContent = '--'; cap.textContent = 'Outside the age chart'; }
       else { div.textContent = k + 'U'; cap.textContent = 'Age group'; }
       out.classList.remove('pop'); void out.offsetWidth; out.classList.add('pop');

@@ -3,6 +3,7 @@
   "heading": "Find your child’s division",
   "text": "Soccer divisions are set by birthday, using a July 31 cutoff. Enter a birthday to see the age group, or check the full chart.",
   "fallYear": 2026,
-  "youngest": 4,
+  "youngest": 5,
+  "youngestBy": "March 15",
   "oldest": 19
 }

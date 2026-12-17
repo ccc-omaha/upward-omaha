@@ -56,32 +56,32 @@
     },
     {
       "label": "Team placements sent",
-      "date": "March 1st, 2027 ",
+      "date": "Monday, March 1, 2027",
       "note": "Team, coach, practice night, and season schedule arrive by text and email."
     },
     {
       "label": "Indoor practice and training",
-      "date": "Saturday, March 20th ",
+      "date": "Saturday, March 20, 2027",
       "place": "Omaha Sports Complex",
-      "note": "First Training Day (Indoor Practice) - Times based on division. Will be disclosed in early March! "
-    },
-    {
-      "label": "Indoor games",
-      "date": "Saturday, April 3rd ",
-      "place": "Omaha Sports Complex",
-      "note": "Times based on division. No Games on Easter Weekend, Saturday, March 27th"
+      "note": "First training day (indoor practice). Times are based on division and will be shared in early March."
     },
     {
       "label": "First week of practices",
-      "date": "Tentatively week of March 23rd ",
+      "date": "Tentatively the week of March 23, 2027",
       "place": "CCC Sports Fields",
       "note": "Weather permitting. Watch for your team’s night and time."
     },
     {
+      "label": "Indoor games",
+      "date": "Saturday, April 3, 2027",
+      "place": "Omaha Sports Complex",
+      "note": "Times based on division. No games on Easter weekend, Saturday, March 27."
+    },
+    {
       "label": "Outdoor games",
-      "date": "April 10th thru May 22nd",
-      "place": "CCC Sports Fields ",
-      "note": "Games on April 10th may be held at an alternate location (TBD)."
+      "date": "Saturdays, April 10 to May 22, 2027",
+      "place": "CCC Sports Fields",
+      "note": "Games on April 10 may be held at another location (to be announced)."
     }
   ],
   "datesNote": "There are no makeup games during the season."

@@ -210,14 +210,24 @@ ${ch.rows.map(r => `                <tr${/^A/.test(r.cells[0]) && /^Y/.test(ch.r
 const a = c.ages;
 const Y = Number(a.fallYear);
 const ageRows = [];
-for (let k = Number(a.youngest); k <= Number(a.oldest); k++) ageRows.push({ k, from: `8/1/${Y - k}`, to: `7/31/${Y - k + 1}`, years: `${Y - k}-${Y - k + 1}` });
+// youngest players must reach the youngest age by a spring date (Upward: March 15)
+const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+const byMatch = String(a.youngestBy || '').trim().toLowerCase().match(/^([a-z]+)\s+(\d{1,2})/);
+const byMonth = byMatch ? MONTHS.indexOf(byMatch[1]) + 1 : 0;
+const lastBday = byMonth ? { y: Y + 1 - Number(a.youngest), m: byMonth, d: Number(byMatch[2]) } : null;
+const pad = n => String(n).padStart(2, '0');
+const lastIso = lastBday ? `${lastBday.y}-${pad(lastBday.m)}-${pad(lastBday.d)}` : `${Y - Number(a.youngest) + 1}-07-31`;
+for (let k = Number(a.youngest); k <= Number(a.oldest); k++) {
+  const to = (lastBday && k === Number(a.youngest) && lastIso < `${Y - k + 1}-07-31`) ? `${lastBday.m}/${lastBday.d}/${lastBday.y}` : `7/31/${Y - k + 1}`;
+  ageRows.push({ k, from: `8/1/${Y - k}`, to, years: `${Y - k}-${Y - k + 1}` });
+}
 const ages = `
   <section class="ages" id="ages" aria-labelledby="ages-h">
     <div class="wrap ages-grid">
       <div>${sectionHead(a, 'ages', `\n        <p class="sec-text">${fmt(a.text)}</p>`)}
-        <form class="age-finder" data-fall="${Y}" data-min="${a.youngest}" data-max="${a.oldest}" onsubmit="return false">
+        <form class="age-finder" data-fall="${Y}" data-min="${a.youngest}" data-max="${a.oldest}" data-last="${lastIso}" onsubmit="return false">
           <label for="bday">Child's birthday</label>
-          <div class="af-row"><input id="bday" type="date" min="${Y - Number(a.oldest)}-08-01" max="${Y - Number(a.youngest) + 1}-07-31"><output class="af-out" for="bday" aria-live="polite"><span class="af-div">--</span><span class="af-cap">Age group</span></output></div>
+          <div class="af-row"><input id="bday" type="date" min="${Y - Number(a.oldest)}-08-01" max="${lastIso}"><output class="af-out" for="bday" aria-live="polite"><span class="af-div">--</span><span class="af-cap">Age group</span></output></div>
         </form>
       </div>
       <details class="age-chart">
