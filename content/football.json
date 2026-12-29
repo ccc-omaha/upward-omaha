@@ -6,8 +6,8 @@
   "photo": "/images/action-2.jpg",
   "photoAlt": "Three Upward flag football players flexing with their backs to the camera, showing jerseys 13, 25, and 23",
   "photoCrop": "Upper third",
-  "registerUrl": "https://registration.upward.org/UPW90431",
-  "volunteerUrl": "https://registration.upward.org/UPW90431/volunteer",
+  "registerUrl": "Link arrives on April 2, 2027",
+  "volunteerUrl": "Link arrives on April 2, 2027",
   "who": [
     {
       "title": "Flag football: kindergarten through high school",
@@ -77,6 +77,7 @@
   "dates": [
     {
       "label": "Registration deadline",
+      "date": "Sunday, June 6 at 11:59 PM",
       "note": "Late fee applies after this date."
     },
     {
