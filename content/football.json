@@ -47,6 +47,8 @@
   "price": "130",
   "priceNote": "per player. Sibling discount available.",
   "lateFee": "150",
+  "registrationOpens": "April 2, 2027",
+  "registrationCloses": "June 6, 2027",
   "registrationNotes": "Registration is complete once full payment is received. Spots are limited and divisions may fill before the deadline.",
   "kits": [
     {
@@ -79,28 +81,33 @@
     },
     {
       "label": "Team placements sent",
+      "date": "Wednesday, June 28",
       "note": "Team, coach, practice night, and season schedule arrive by text and email."
     },
     {
       "label": "First practices: flag football, 2nd to 12th grade",
+      "date": "Week of August 2nd (practice night will either be on M,T, or Th night)",
       "place": "CCC Sports Fields",
       "note": "Weather permitting. Watch for your team’s night and time."
     },
     {
       "label": "First practice: flag football, kindergarten and 1st",
+      "date": "Saturday, August 7",
       "place": "CCC Sports Fields",
       "note": "Saturday morning, 9 to 10 AM."
     },
     {
       "label": "First practices: cheer",
+      "date": "Week of August 2nd (practice night TBD)",
       "place": "Christ Community Church",
       "note": "Times based on team."
     },
     {
       "label": "Outdoor games",
+      "date": "Saturday, August 14",
       "place": "CCC Sports Fields",
       "note": "Saturdays. No games on Labor Day weekend."
     }
   ],
-  "datesNote": "There are no makeup games during the season."
+  "datesNote": "Make Up Game (If needed) - Saturday, October 16"
 }
